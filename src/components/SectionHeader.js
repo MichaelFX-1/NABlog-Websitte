@@ -1,0 +1,3 @@
+import { jsx as _jsx, jsxs as _jsxs } from "https://esm.sh/react@18.3.1/jsx-runtime?target=es2020";
+const SectionHeader = ({ badge, title, subtitle, center = true }) => (_jsxs("div", { className: `mb-12 ${center ? "text-center" : ""}`, children: [badge && (_jsx("span", { className: "inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4 animate-fade-up", children: badge })), _jsx("h2", { className: "section-heading animate-fade-up", children: title }), subtitle && _jsx("p", { className: "section-subheading mt-4 animate-fade-up-delay mx-auto", children: subtitle })] }));
+export default SectionHeader;

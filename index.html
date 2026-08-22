@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b5d3b">
+<meta name="description" content="NABlog — Nigerian Arbitration Blog">
+<link rel="icon" href="./favicon.ico">
+<link rel="stylesheet" href="./style.css">
+<title>NABlog — Nigerian Arbitration Blog</title>
+</head>
+<body>
+<div id="root"><div class="boot"><strong>NABlog</strong><span>Starting SPCK Live Preview…</span></div></div>
+<script>
+(function(){
+  function esc(v){return String(v).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]||c;});}
+  window.addEventListener('error',function(e){var r=document.getElementById('root'); if(r && e.error){r.innerHTML='<div class="error"><h2>NABlog SPCK Preview Error</h2><pre>'+esc(e.error.stack||e.error.message||e.error)+'</pre></div>';}});
+  window.addEventListener('unhandledrejection',function(e){var r=document.getElementById('root'); if(r){r.innerHTML='<div class="error"><h2>NABlog SPCK Preview Error</h2><pre>'+esc(e.reason && (e.reason.stack||e.reason.message)||e.reason)+'</pre></div>';}});
+})();
+</script>
+<script src="./nablog-config.js"></script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

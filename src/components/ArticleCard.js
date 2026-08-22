@@ -1,0 +1,11 @@
+import { jsx as _jsx, jsxs as _jsxs } from "https://esm.sh/react@18.3.1/jsx-runtime?target=es2020";
+import { Link } from "https://esm.sh/react-router-dom@6.30.1?target=es2020&deps=react@18.3.1";
+import { Calendar, Eye, User } from "https://esm.sh/lucide-react@0.462.0?target=es2020&deps=react@18.3.1";
+import StorageImage from "./StorageImage.js";
+const ArticleCard = ({ title, excerpt, author, date, category, image, views, href = "#", }) => {
+    const excerptLimit = 160;
+    const long = excerpt.length > excerptLimit;
+    const display = long ? excerpt.slice(0, excerptLimit).trimEnd() + "… " : excerpt + " ";
+    return (_jsxs("article", { className: "glass-card hover-lift group overflow-hidden flex flex-col", children: [image && (_jsx(Link, { to: href, className: "block bg-muted/30 flex justify-center overflow-hidden", children: _jsx(StorageImage, { src: image, bucketHint: "article-images", alt: title, loading: "lazy", className: "max-h-[420px] w-auto max-w-full h-auto object-contain" }) })), _jsxs("div", { className: "p-6 flex flex-col flex-1", children: [_jsx("span", { className: "inline-block self-start px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-medium mb-3", children: category }), _jsx("h2", { className: "font-heading font-bold text-xl leading-snug mb-2 group-hover:text-primary transition-colors", children: _jsx(Link, { to: href, className: "hover:underline", children: title }) }), _jsxs("p", { className: "text-muted-foreground text-sm leading-relaxed mb-4", children: [display, _jsx(Link, { to: href, className: "text-primary font-medium hover:underline", children: "Read more" })] }), _jsxs("div", { className: "mt-auto flex items-center justify-between text-xs text-muted-foreground", children: [_jsxs("div", { className: "flex items-center gap-1", children: [_jsx(User, { className: "h-3 w-3" }), " ", author] }), _jsxs("div", { className: "flex items-center gap-3", children: [typeof views === "number" && (_jsxs("span", { className: "flex items-center gap-1", children: [_jsx(Eye, { className: "h-3 w-3" }), " ", views] })), _jsxs("span", { className: "flex items-center gap-1", children: [_jsx(Calendar, { className: "h-3 w-3" }), " ", date] })] })] })] })] }));
+};
+export default ArticleCard;
